@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Mudasir Baba — Portfolio</title>
+<meta name="description" content="Portfolio of Mohammad Mudasir Baba, Materials Engineering undergraduate at IIT Jodhpur. Robotics, embedded systems, computer vision, machine learning and computational engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">Mudasir Baba</a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ===== HOME ===== -->
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <p class="eyebrow">MATERIALS ENGINEERING · IIT JODHPUR</p>
+      <h1>Mohammad Mudasir Baba</h1>
+      <p class="lead">I am a Materials Engineering undergraduate at IIT Jodhpur, currently involved with the Robotics Society. My work and interests span robotics, embedded systems, computer vision, machine learning and computational engineering, alongside core materials engineering. I enjoy working on technical problems that combine programming, engineering design, modelling and practical implementation.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">Explore Projects</a>
+        <a class="btn" href="#contact">Get in Touch</a>
+        <!-- CV button stays hidden until assets/Mohammad-Mudasir-Baba-CV.pdf exists (checked in script.js) -->
+        <a class="btn cv-link" href="assets/Mohammad-Mudasir-Baba-CV.pdf" download hidden>Download CV</a>
+      </div>
+      <ul class="focus">
+        <li>Materials &amp; Engineering</li>
+        <li>Robotics &amp; Embedded Systems</li>
+        <li>Machine Learning &amp; Computation</li>
+      </ul>
+    </div>
+    <!-- PROFILE PHOTO: save your photo as assets/profile.jpg (portrait, roughly 4:5). It replaces this placeholder automatically. -->
+    <div class="photo ph reveal" data-img="assets/profile.jpg" data-alt="Portrait of Mohammad Mudasir Baba"><span>Profile Photo</span></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="wrap">
+    <h2 class="reveal">About</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <ul class="facts">
+          <li>Currently pursuing a B.Tech in Materials Engineering at IIT Jodhpur.</li>
+          <li>Member of the Robotics Society, IIT Jodhpur.</li>
+          <li>Interested in robotics, electronics, embedded systems, machine learning, computer vision, computational methods and materials engineering.</li>
+          <li>Comfortable working across software, hardware, simulation and engineering design.</li>
+        </ul>
+        <p>My interests cross disciplinary lines. In materials engineering I work with microstructure, thermodynamics and processing. In robotics and electronics I build and program embedded systems. In machine learning and computer vision I develop image-based tools. I am most interested in problems where these areas meet.</p>
+      </div>
+      <div class="reveal">
+        <h3>Education</h3>
+        <ol class="timeline">
+          <li>
+            <h4>Indian Institute of Technology Jodhpur</h4>
+            <p>B.Tech in Materials Engineering</p>
+            <p class="meta">August 2025 – May 2029 (Expected) · CGPA: 8.63 / 10</p>
+          </li>
+          <li>
+            <h4>DAV Public School</h4>
+            <p>Classes XI–XII</p>
+            <p class="meta">Class XII, CBSE, 2025 · 92.8% (464/500)</p>
+            <!-- JEE coaching entry: edit or remove this line if you prefer -->
+            <p class="meta">JEE coaching in Aakash’s special “COE” batch, Classes XI–XII</p>
+          </li>
+          <li>
+            <h4>Government High School Batagund</h4>
+            <p>Class X</p>
+          </li>
+          <li>
+            <h4>Hamdard Grammar School, Tral</h4>
+            <p>Up to Class IX</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS =====
+  Each card: data-cat uses the filter keys robotics / ml / materials (a card can have several, space-separated).
+  Images: put files at the data-img paths. Extra gallery images: the "-2" and "-3" paths inside each "More details" panel. -->
+<section id="projects">
+  <div class="wrap">
+    <h2 class="reveal">Selected Projects</h2>
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button type="button" class="on" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="robotics" aria-pressed="false">Robotics &amp; Embedded</button>
+      <button type="button" data-filter="ml" aria-pressed="false">ML &amp; Computer Vision</button>
+      <button type="button" data-filter="materials" aria-pressed="false">Materials &amp; FEA</button>
+    </div>
+
+    <div class="grid">
+      <!-- Project 1 -->
+      <article class="project card reveal" data-cat="robotics ml">
+        <div class="pimg ph" data-img="assets/projects/robotic-arm.jpg" data-alt="Computer vision sketching robotic arm"><span>Project Image</span></div>
+        <div class="pbody">
+          <p class="cat">Robotics · Computer Vision · Mechanical Design</p>
+          <h3>Computer Vision Sketching Robotic Arm</h3>
+          <p class="meta">Robotics Society, IIT Jodhpur · May 2026</p>
+          <ul class="desc">
+            <li>Developed an OpenCV-based image-processing pipeline in Python for contour extraction and vector-path generation.</li>
+            <li>Generated joint trajectory points from extracted contours.</li>
+            <li>Designed multi-degree-of-freedom robotic arm linkages using Fusion 360 and SolidWorks.</li>
+            <li>Implemented analytical inverse kinematics in C++ for coordinated physical actuation.</li>
+          </ul>
+          <ul class="tech"><li>Python</li><li>OpenCV</li><li>C++</li><li>Inverse Kinematics</li><li>Fusion 360</li><li>SolidWorks</li></ul>
+          <button type="button" class="more-btn" aria-expanded="false" aria-controls="more1">More details</button>
+          <div id="more1" class="more" hidden>
+            <div class="gallery">
+              <div class="ph" data-img="assets/projects/robotic-arm-2.jpg" data-alt="Robotic arm, additional view"><span>Gallery Image</span></div>
+              <div class="ph" data-img="assets/projects/robotic-arm-3.jpg" data-alt="Robotic arm, drawn output"><span>Gallery Image</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project card reveal" data-cat="robotics">
+        <div class="pimg ph" data-img="assets/projects/abu-robocon.jpg" data-alt="ABU Robocon 2026 autonomous robot"><span>Project Image</span></div>
+        <div class="pbody">
+          <p class="cat">Robotics · Embedded Systems · Autonomous Systems</p>
+          <h3>Autonomous Systems &amp; ABU Robocon 2026</h3>
+          <p class="meta">Robotics Society, IIT Jodhpur · January 2026 – June 2026</p>
+          <ul class="desc">
+            <li>Worked on an autonomous human-following robot using ultrasonic sensor arrays and real-time distance-tracking algorithms in C++.</li>
+            <li>Designed mechanical subsystems in SolidWorks, including components for gearboxes, chassis and sensor mounts.</li>
+            <li>Worked across the mechanical and electronic aspects of an autonomous robotic system.</li>
+          </ul>
+          <ul class="tech"><li>C++</li><li>Ultrasonic Sensors</li><li>Arduino / Embedded Systems</li><li>SolidWorks</li><li>Robotics</li></ul>
+          <button type="button" class="more-btn" aria-expanded="false" aria-controls="more2">More details</button>
+          <div id="more2" class="more" hidden>
+            <div class="gallery">
+              <div class="ph" data-img="assets/projects/abu-robocon-2.jpg" data-alt="Robot chassis and sensor mounts"><span>Gallery Image</span></div>
+              <div class="ph" data-img="assets/projects/abu-robocon-3.jpg" data-alt="Gearbox components in SolidWorks"><span>Gallery Image</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project card reveal" data-cat="ml materials">
+        <div class="pimg ph" data-img="assets/projects/steel-segmentation.jpg" data-alt="Steel micrograph with segmented grain boundaries"><span>Project Image</span></div>
+        <div class="pbody">
+          <p class="cat">Machine Learning · Computer Vision · Materials Engineering</p>
+          <h3>Steel Microstructure Segmentation and Characterisation</h3>
+          <p class="meta">Supervisor: Dr. Lalit Kaushik, IIT Jodhpur · 2026</p>
+          <ul class="desc">
+            <li>Prepared training data from 336 ExOne steel micrographs using OpenCV.</li>
+            <li>Trained an Attention U-Net segmentation model from scratch using PyTorch.</li>
+            <li>Integrated the trained model with Meta’s Segment Anything Model (SAM).</li>
+            <li>Worked towards identifying grain boundaries and quantifying grain areas, grain count and defect counts.</li>
+          </ul>
+          <!-- METRIC PLACEHOLDER: add a verified IoU / Dice score here only once you have it, e.g.
+               <li>Validation IoU: 0.xx (state dataset and split)</li>
+               Nothing is displayed until you add it. -->
+          <ul class="tech"><li>Python</li><li>PyTorch</li><li>OpenCV</li><li>Attention U-Net</li><li>SAM</li><li>Image Segmentation</li></ul>
+          <button type="button" class="more-btn" aria-expanded="false" aria-controls="more3">More details</button>
+          <div id="more3" class="more" hidden>
+            <div class="gallery">
+              <div class="ph" data-img="assets/projects/steel-segmentation-2.jpg" data-alt="Original micrograph"><span>Gallery Image</span></div>
+              <div class="ph" data-img="assets/projects/steel-segmentation-3.jpg" data-alt="Predicted segmentation mask"><span>Gallery Image</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="project card reveal" data-cat="materials">
+        <div class="pimg ph" data-img="assets/projects/lattice-fea.jpg" data-alt="Gyroid lattice structure and FEA displacement plot"><span>Project Image</span></div>
+        <div class="pbody">
+          <p class="cat">CAD · Computational Design · Materials Engineering</p>
+          <h3>Lightweight Lattice Structural Design and FEA</h3>
+          <p class="meta">Independent Project · 2025</p>
+          <ul class="desc">
+            <li>Scripted TPMS Gyroid and Voronoi lattice geometries in Fusion 360 for selective laser melting (SLM) additive manufacturing.</li>
+            <li>Conducted static structural finite element analysis on Ti-6Al-4V lattice scaffolds.</li>
+            <li>A simulated 2.5 mm strut configuration under a 65 kg load showed a displacement of 0.036 mm. This is a simulation result, not an experimental measurement.</li>
+          </ul>
+          <ul class="tech"><li>Fusion 360</li><li>Ti-6Al-4V</li><li>TPMS</li><li>Voronoi</li><li>FEA</li><li>Additive Manufacturing</li></ul>
+          <button type="button" class="more-btn" aria-expanded="false" aria-controls="more4">More details</button>
+          <div id="more4" class="more" hidden>
+            <div class="gallery">
+              <div class="ph" data-img="assets/projects/lattice-fea-2.jpg" data-alt="Gyroid lattice geometry"><span>Gallery Image</span></div>
+              <div class="ph" data-img="assets/projects/lattice-fea-3.jpg" data-alt="Voronoi lattice geometry"><span>Gallery Image</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 5: Radar Bot (technical view; the mentoring side is in the Leadership section) -->
+      <article class="project card reveal" data-cat="robotics">
+        <div class="pimg ph" data-img="assets/projects/radar-bot.jpg" data-alt="Radar Bot ultrasonic scanning robot"><span>Project Image</span></div>
+        <div class="pbody">
+          <p class="cat">Robotics · Embedded Systems · Mapping</p>
+          <h3>Radar Bot: Ultrasonic Scanning Robot with 2D Mapping</h3>
+          <p class="meta">Robotics Society, IIT Jodhpur · Junior team project, see <a href="#leadership">my mentoring role</a></p>
+          <ul class="desc">
+            <li>ESP32-based differential-drive robot that scans its surroundings with ultrasonic sensors and draws a 2D map.</li>
+            <li>Ultrasonic sensors mounted on servos sweep across a range of angles, taking a distance reading at each position.</li>
+            <li>The ESP32 hosts a web interface over WiFi, so a phone can drive the robot and view the scan map.</li>
+            <li>Firmware written in the Arduino IDE, including the differential-drive motion control.</li>
+          </ul>
+          <ul class="tech"><li>ESP32</li><li>Ultrasonic Sensors</li><li>Servos</li><li>Differential Drive</li><li>Arduino IDE</li><li>Web Interface</li></ul>
+          <button type="button" class="more-btn" aria-expanded="false" aria-controls="more5">More details</button>
+          <div id="more5" class="more" hidden>
+            <div class="gallery">
+              <div class="ph" data-img="assets/projects/radar-bot-2.jpg" data-alt="Radar Bot chassis and sensors"><span>Gallery Image</span></div>
+              <div class="ph" data-img="assets/projects/radar-bot-3.jpg" data-alt="Radar Bot web interface with scan map"><span>Gallery Image</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEADERSHIP ===== -->
+<section id="leadership">
+  <div class="wrap">
+    <h2 class="reveal">Leadership &amp; Mentoring</h2>
+    <div class="lead-grid">
+      <div class="card group reveal">
+        <p class="cat">Project Mentor</p>
+        <h3>Radar Bot team, Robotics Society, IIT Jodhpur</h3>
+        <ul class="desc">
+          <li>Took responsibility for mentoring a group of juniors through the Radar Bot project, an ESP32 robot that maps its surroundings with ultrasonic sensors and is driven from a phone.</li>
+          <li>Taught the full workflow from scratch, so the juniors built and ran the robot themselves.</li>
+          <li>The robot’s technical details are under <a href="#projects">Projects</a>.</li>
+        </ul>
+      </div>
+      <div class="card group reveal">
+        <h3>Taught from scratch</h3>
+        <div class="item"><div><h4>Electronics</h4><p>Starting from the basics.</p></div></div>
+        <div class="item"><div><h4>Programming in the Arduino IDE</h4><p>Writing the robot’s firmware.</p></div></div>
+        <div class="item"><div><h4>Soldering and hardware</h4><p>Hands-on use of the hardware.</p></div></div>
+        <div class="item"><div><h4>Differential drive</h4><p>The logic behind it and how to implement it.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACHIEVEMENTS ===== -->
+<section id="achievements">
+  <div class="wrap">
+    <h2 class="reveal">Achievements</h2>
+
+    <div class="ach-grid">
+      <div class="col">
+      <div class="card group reveal">
+        <h3>Academic</h3>
+        <div class="item"><div>
+          <h4>JEE Advanced 2025</h4>
+          <p>All India Rank: 12,000</p>
+          <p class="meta">Among approximately 1.9 lakh qualified candidates · Top 6%</p>
+        </div></div>
+        <div class="item"><div>
+          <h4>JEE Main 2025</h4>
+          <p>99.17 percentile</p>
+          <p class="meta">Among approximately 1.4 million candidates · Top 1% nationwide</p>
+        </div></div>
+      </div>
+
+      <div class="card group reveal">
+        <h3>Competitions</h3>
+        <div class="item"><div>
+          <h4>Second Position — Prakriti Competition, NIT Surat</h4>
+        </div></div>
+      </div>
+      </div>
+
+      <div class="card group reveal">
+        <h3>Olympiads</h3>
+        <!-- CERTIFICATES: save each scan at the data-img path. When the file exists it appears here and opens in a lightbox. -->
+        <div class="item">
+          <div>
+            <h4>IOQM 2024–25</h4>
+            <p>Qualified for the Indian Olympiad Qualifier in Mathematics. Top 10%.</p>
+          </div>
+          <button type="button" class="cert ph" data-img="assets/certificates/ioqm-certificate.jpg" data-alt="IOQM 2024–25 certificate" disabled><span>Certificate Image</span></button>
+        </div>
+        <div class="item">
+          <div>
+            <h4>NSEC 2024–25 — Chemistry</h4>
+            <p>Centre Top 10%.</p>
+          </div>
+          <button type="button" class="cert ph" data-img="assets/certificates/nsec-certificate.jpg" data-alt="NSEC 2024–25 Chemistry certificate" disabled><span>Certificate Image</span></button>
+        </div>
+        <div class="item">
+          <div>
+            <h4>NSEA 2024–25 — Astronomy</h4>
+            <p>Centre Top 10%.</p>
+          </div>
+          <button type="button" class="cert ph" data-img="assets/certificates/nsea-certificate.jpg" data-alt="NSEA 2024–25 Astronomy certificate" disabled><span>Certificate Image</span></button>
+        </div>
+        <!-- OTHER OLYMPIAD ACHIEVEMENTS: add one <li> per result inside the list below, e.g.
+             <li>Silver Zone — Olympiad name, year</li>
+             This block stays hidden until the list has at least one entry. -->
+        <div class="item" hidden>
+          <div>
+            <h4>Other Olympiad Achievements</h4>
+            <ul class="desc other-list">
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+  <div class="wrap">
+    <h2 class="reveal">Skills &amp; Capabilities</h2>
+    <div class="skill-grid">
+      <div class="card skill reveal">
+        <h3>Materials &amp; Engineering</h3>
+        <ul><li>Materials Science</li><li>Materials Thermodynamics</li><li>Microstructure Analysis</li><li>Grain Growth</li><li>Thermomechanical Processing</li><li>Ti-6Al-4V</li><li>Selective Laser Melting (SLM)</li><li>Finite Element Analysis (FEA)</li></ul>
+      </div>
+      <div class="card skill reveal">
+        <h3>Robotics, Electronics &amp; Embedded Systems</h3>
+        <ul><li>ROS 2</li><li>Gazebo and RViz</li><li>Nav2</li><li>Arduino</li><li>ESP32 / ESP8266</li><li>NVIDIA Jetson</li><li>Ultrasonic Sensor Arrays</li><li>Motor Control</li><li>Actuator Integration</li><li>Sensor Fusion</li><li>Inverse Kinematics</li><li>Trajectory Planning</li><li>Autonomous Tracking</li></ul>
+      </div>
+      <div class="card skill reveal">
+        <h3>Machine Learning, Computer Vision &amp; Data</h3>
+        <ul><li>Python</li><li>PyTorch</li><li>TensorFlow</li><li>OpenCV</li><li>Meta Segment Anything Model (SAM)</li><li>NumPy</li><li>Pandas</li><li>Scikit-learn</li><li>Machine Learning Regression</li><li>Feature Engineering</li><li>Model Evaluation</li><li>Statistical Data Analysis</li><li>Image Processing and Segmentation</li></ul>
+      </div>
+      <div class="card skill reveal">
+        <h3>Programming &amp; Computation</h3>
+        <ul><li>C</li><li>C++</li><li>Data Structures and Algorithms (DSA)</li><li>Numerical Modelling</li><li>Scientific Computing</li><li>Iterative Numerical Solvers</li><li>Parallel Computing</li></ul>
+      </div>
+      <div class="card skill reveal">
+        <h3>CAD &amp; Design</h3>
+        <ul><li>SolidWorks</li><li>Autodesk Fusion 360</li><li>Surface Modelling</li><li>Generative Design</li><li>TPMS Lattice Design</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Contact</h2>
+    <div class="card contact reveal">
+      <p><a class="mail" href="mailto:mohammadmudasirbaba4@gmail.com">mohammadmudasirbaba4@gmail.com</a></p>
+      <ul class="links">
+        <!-- Replace "#" with your GitHub profile URL -->
+        <li><a href="#" data-placeholder>GitHub</a></li>
+        <!-- Replace "#" with your LinkedIn profile URL -->
+        <li><a href="#" data-placeholder>LinkedIn</a></li>
+      </ul>
+      <p>Available for technical projects, research discussions and internship opportunities.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="year">2026</span> Mohammad Mudasir Baba</div></footer>
+
+<button type="button" id="top" aria-label="Back to top" hidden>↑</button>
+
+<dialog id="lb" aria-label="Enlarged image">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
