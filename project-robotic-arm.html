@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Vision Sketching Robotic Arm — Mohammad Mudasir Baba</title>
+<meta name="description" content="A three-link robotic arm that converts an image into outline and hatching strokes and draws it, built at the Robotics Society, IIT Jodhpur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Mudasir Baba</a>
+    <a class="back" href="index.html#projects">← All projects</a>
+  </div>
+</header>
+
+<main>
+<section class="p-hero">
+  <div class="wrap p-hero-grid">
+    <div class="reveal">
+      <p class="cat">Robotics · Computer Vision · Mechanical Design</p>
+      <h1>Computer Vision Sketching Robotic Arm</h1>
+      <p class="meta">Robotics Society, IIT Jodhpur · May 2026 · Team project, documented as “Bob Ross without ROS”</p>
+      <p class="lead">A three-link planar robotic arm that converts an image into outline and shading strokes and draws it on paper. Image processing, kinematics, trajectory planning and hardware control run in one Python codebase on a Raspberry Pi, without ROS.</p>
+      <ul class="tech"><li>Python</li><li>OpenCV</li><li>NumPy / SciPy</li><li>Inverse Kinematics</li><li>Dynamixel SDK</li><li>Raspberry Pi</li><li>Arduino Nano</li><li>Fusion 360</li></ul>
+      <!-- REPOSITORY LINK: replace "#" with your repository URL. The button stays hidden while the link is "#". -->
+      <p class="btns"><a class="btn" href="#" data-optional hidden>View repository</a></p>
+    </div>
+    <!-- ROBOT IMAGE: save a photo of the arm as assets/projects/robotic-arm.jpg (the same file is used on the project card). -->
+    <div class="p-img ph reveal" data-img="assets/projects/robotic-arm.jpg" data-alt="The sketching robotic arm"><span>Robot Image</span></div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap two">
+    <div class="reveal">
+      <h2>Overview</h2>
+      <p>The arm takes a picture, turns it into a line drawing with shaded regions, and traces those strokes with a pen. An operator previews the strokes in a small desktop interface, adjusts the filter settings, and confirms before the robot moves.</p>
+      <p>The work followed an iterative path: kinematics and computer vision were studied first, a full simulation was built for the mid-project evaluation, and the arm was then built and debugged in hardware. Each design choice below came from comparing alternatives.</p>
+    </div>
+    <dl class="spec reveal">
+      <div><dt>Arm</dt><dd>3-link planar, 3 joints</dd></div>
+      <div><dt>Link lengths</dt><dd>15.9, 15.05, 11.1 cm</dd></div>
+      <div><dt>Drawing area</dt><dd>Up to 23 × 23 cm</dd></div>
+      <div><dt>Joint actuators</dt><dd>Dynamixel XM540 + 2 × XM430</dd></div>
+      <div><dt>Controller</dt><dd>Raspberry Pi, used over SSH</dd></div>
+      <div><dt>Pen lift</dt><dd>String and micro-servo</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">Drawing and results</h2>
+    <!-- DRAWING VIDEO: save an MP4 (H.264) as assets/projects/robotic-arm/drawing.mp4. Optional poster image: drawing-poster.jpg in the same folder. -->
+    <div class="video ph reveal" data-video="assets/projects/robotic-arm/drawing.mp4" data-poster="assets/projects/robotic-arm/drawing-poster.jpg" data-alt="The arm drawing an image"><span>Drawing Video</span></div>
+    <!-- COMPARISON IMAGES: the three files from the repository's Comparison folder, saved under these names. -->
+    <div class="trio">
+      <figure class="reveal"><button type="button" class="zoom ph" data-img="assets/projects/robotic-arm/original.png" data-alt="Original input image" disabled><span>Original Image</span></button><figcaption>Original image</figcaption></figure>
+      <figure class="reveal"><button type="button" class="zoom ph" data-img="assets/projects/robotic-arm/gui.png" data-alt="Stroke preview in the GUI" disabled><span>GUI Preview</span></button><figcaption>Path preview in the GUI</figcaption></figure>
+      <figure class="reveal"><button type="button" class="zoom ph" data-img="assets/projects/robotic-arm/result.png" data-alt="Image drawn by the arm" disabled><span>Drawn Result</span></button><figcaption>Result drawn by the arm</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">How it works</h2>
+    <ol class="steps">
+      <li class="card reveal">
+        <h3>Image to strokes</h3>
+        <p>A bilateral filter, CLAHE and XDoG turn the photo into a clean line sketch, followed by Otsu thresholding and removal of small specks. Outlines are extracted as contours, simplified with the Ramer–Douglas–Peucker algorithm and smoothed with B-splines. Dark regions are filled with scanline hatching in a serpentine order that reduces pen-up travel. Strokes are scaled to centimetres on the canvas with the aspect ratio kept.</p>
+      </li>
+      <li class="card reveal">
+        <h3>Strokes to joint angles</h3>
+        <p>The pen position is computed with explicit trigonometric forward kinematics. Three joints reach a two-dimensional target, so one degree of freedom is redundant. Inverse kinematics uses damped least squares (damping 0.05), warm-started from the previous pose so the joint angles stay continuous along a stroke.</p>
+      </li>
+      <li class="card reveal">
+        <h3>Smooth, limited motion</h3>
+        <p>Each stroke is followed at 30 frames per second with a bell-shaped speed profile (up to 30 cm/s) and look-ahead braking near the end of the path. The Jacobian converts the path direction into joint velocities, which are kept within 4.0 rad/s and 1.5 rad/s² limits.</p>
+      </li>
+      <li class="card reveal">
+        <h3>Angles to motion</h3>
+        <p>Joint angles become Dynamixel encoder ticks, sent through a Robotis U2D2 at 1 Mbaud. Software tick limits, stall detection and a stroke-level recovery log protect the arm and allow an interrupted drawing to resume. An Arduino Nano drives the string-and-micro-servo mechanism that lifts and lowers the pen.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">Design decisions</h2>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th scope="col">Decision</th><th scope="col">Compared</th><th scope="col">Chosen, and why</th></tr></thead>
+        <tbody>
+          <tr><td>Forward kinematics</td><td>Denavit–Hartenberg matrices, explicit trigonometry</td><td>Trigonometry. D-H adds redundant matrix multiplications for a planar arm.</td></tr>
+          <tr><td>Inverse kinematics</td><td>Analytic geometric, gradient descent, Jacobian transpose, damped least squares</td><td>Damped least squares. It handles singular poses smoothly; the others struggle with redundancy, converge slowly or oscillate.</td></tr>
+          <tr><td>Image processing</td><td>Canny-based pipeline; bilateral filter, CLAHE and XDoG; the same with contours and hatching</td><td>The third. Earlier versions gave double lines, fragments, or no path ordering and shading.</td></tr>
+          <tr><td>Speed profile</td><td>Linear, cubic, quintic, bell-shaped</td><td>Bell-shaped with look-ahead braking. Linear causes jerk, cubic vibration, and quintic timing is too rigid for real-time adjustment.</td></tr>
+          <tr><td>Joint actuators</td><td>NEMA 17 steppers, RC servos, Dynamixel servos</td><td>Dynamixel: precise feedback, high torque, daisy-chained. Steppers were open-loop and heavy; RC servos were weak with poor feedback.</td></tr>
+          <tr><td>Pen lift</td><td>Solenoid, gear-and-slider, string and micro-servo</td><td>String and micro-servo. Contact force stays the same whether the arm is extended or folded; the solenoid damaged the pen tip.</td></tr>
+          <tr><td>Communication</td><td>Generic FTDI adapter, ESP32 with transceiver, Robotis U2D2</td><td>U2D2: direct and low-latency. The FTDI adapter dropped packets at 1 Mbaud; the ESP32 needed custom protocol bridging.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">Team</h2>
+    <!-- GROUP PHOTO: save the team and mentors photo as assets/projects/robotic-arm/team.jpg (landscape works best). -->
+    <figure class="reveal">
+      <button type="button" class="zoom team ph" data-img="assets/projects/robotic-arm/team.jpg" data-alt="The project team with mentors" disabled><span>Team and Mentors Photo</span></button>
+      <figcaption>Project team and mentors</figcaption>
+    </figure>
+    <!-- TEAM LIST: add one <li> per person inside the list, e.g. <li>Name, role</li>. The block appears once it has an entry. -->
+    <div class="fill reveal" data-fill hidden>
+      <h3>Team and mentors</h3>
+      <ul class="desc"></ul>
+    </div>
+    <!-- MY CONTRIBUTION: add <li> lines describing what you did. The block appears once it has an entry. -->
+    <div class="fill reveal" data-fill hidden>
+      <h3>My contribution</h3>
+      <ul class="desc"></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="year">2026</span> Mohammad Mudasir Baba · <a href="index.html#projects">Back to projects</a></div></footer>
+
+<dialog id="lb" aria-label="Enlarged image">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<script src="project.js"></script>
+</body>
+</html>
