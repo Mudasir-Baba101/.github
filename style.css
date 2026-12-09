@@ -150,3 +150,14 @@ dialog img{max-height:88vh;width:auto;margin:auto;border-radius:4px;background:#
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* Clickable project cards */
+.project{position:relative}
+.card-link{color:inherit;text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;z-index:1}
+.card-link:hover{color:var(--accent)}
+.card-link:focus-visible{outline:none}
+.card-link:focus-visible::after{outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--r)}
+.project a:not(.card-link){position:relative;z-index:2}
+.more-link{align-self:flex-start;margin-top:auto;font-weight:600;font-size:.88rem;text-decoration:none;border-bottom:1px solid transparent}
+.more-link:hover{border-color:var(--accent)}
