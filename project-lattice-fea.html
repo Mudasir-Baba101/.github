@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightweight Lattice Structural Design and FEA — Mohammad Mudasir Baba</title>
+<meta name="description" content="TPMS gyroid scaffold, functionally graded Voronoi splint and finite element validation of the Voronoi lattice, designed in Autodesk Fusion 360 for additive manufacturing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Mudasir Baba</a>
+    <a class="back" href="index.html#projects">← All projects</a>
+  </div>
+</header>
+
+<main>
+<section class="p-hero">
+  <div class="wrap p-hero-grid">
+    <div class="reveal">
+      <p class="cat">CAD · Computational Design · Materials Engineering</p>
+      <h1>Lightweight Lattice Structural Design and FEA</h1>
+      <p class="meta">Independent Project · 2025</p>
+      <p class="lead">Computational design of lightweight lattice structures for additive manufacturing: a TPMS gyroid bone scaffold, a functionally graded Voronoi splint, and a finite element study of the Voronoi design. All geometry and analysis were done in Autodesk Fusion 360.</p>
+      <ul class="tech"><li>Fusion 360</li><li>Ti-6Al-4V</li><li>TPMS</li><li>Voronoi</li><li>FEA</li><li>Additive Manufacturing</li></ul>
+    </div>
+    <!-- HIGH-QUALITY RENDERS (PNG): see the file names in the data-img attributes below. -->
+    <div class="pair reveal">
+      <figure><button type="button" class="zoom sq ph" data-img="assets/projects/lattice-fea/tpms-render.png" data-alt="Render of the TPMS gyroid lattice" disabled><span>TPMS Render</span></button><figcaption>TPMS gyroid scaffold</figcaption></figure>
+      <figure><button type="button" class="zoom sq ph" data-img="assets/projects/lattice-fea/voronoi-render.png" data-alt="Render of the final Voronoi splint" disabled><span>Voronoi Render</span></button><figcaption>Voronoi splint</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <ul class="stats reveal">
+      <li><strong>70%</strong><span>porosity, gyroid scaffold</span></li>
+      <li><strong>21.71 MPa</strong><span>peak von Mises stress, simulated</span></li>
+      <li><strong>0.036 mm</strong><span>maximum displacement, simulated</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap two">
+    <div class="reveal">
+      <h2>TPMS gyroid scaffold</h2>
+      <p><strong>Objective:</strong> design a bone scaffold that mimics trabecular bone for osseointegration.</p>
+      <ul class="desc">
+        <li><strong>Geometry:</strong> a triply periodic minimal surface (gyroid) generated in Autodesk Fusion 360.</li>
+        <li><strong>Optimisation:</strong> volume fraction tuned for high porosity (70%) while keeping the structure self-supporting for metal selective laser melting (SLM).</li>
+        <li><strong>Application:</strong> titanium orthopaedic implants that need a high surface-area-to-volume ratio.</li>
+      </ul>
+    </div>
+    <!-- VIDEO: save as assets/projects/lattice-fea/tpms-structure.mp4 -->
+    <div class="video ph reveal" data-video="assets/projects/lattice-fea/tpms-structure.mp4" data-alt="The TPMS gyroid structure"><span>TPMS Video</span></div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap two">
+    <div class="reveal">
+      <h2>Functionally graded Voronoi splint</h2>
+      <p><strong>Objective:</strong> create a hybrid medical splint that balances breathability and structural rigidity.</p>
+      <p><strong>Method:</strong> parametric scripting in Autodesk Fusion 360 maps a Voronoi pattern over a curved surface, with two zones:</p>
+      <div class="zones">
+        <div class="card"><h4>Zone A: through-cuts</h4><p>Maximum airflow, placed in low-stress areas.</p></div>
+        <div class="card"><h4>Zone B: blind-cuts</h4><p>Dents that reinforce high-stress areas.</p></div>
+      </div>
+      <p><strong>Outcome:</strong> a lightweight, printable concept that follows design-for-additive-manufacturing (DFAM) principles.</p>
+    </div>
+    <!-- VIDEO: full and half perforation, save as assets/projects/lattice-fea/voronoi-perforation.mp4 -->
+    <div class="video ph reveal" data-video="assets/projects/lattice-fea/voronoi-perforation.mp4" data-alt="Full and half perforation of the Voronoi splint"><span>Perforation Video</span></div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <div class="two">
+      <div class="reveal">
+        <h2>FEA validation of the Voronoi lattice</h2>
+        <p><strong>Objective:</strong> evaluate the mechanical integrity and stress distribution of the parametric Voronoi scaffold under compressive loading.</p>
+        <ul class="desc">
+          <li><strong>Stress:</strong> peak von Mises stress of 21.71 MPa, localised at strut junctions and well below the material yield limit.</li>
+          <li><strong>Deformation:</strong> maximum displacement of 0.036 mm, showing high stiffness with a large mass reduction.</li>
+          <li><strong>Outcome:</strong> scaffold performance validated computationally for biomedical use, and simulation data generated for surrogate machine-learning models.</li>
+        </ul>
+        <p class="meta">All values on this page are simulation results, not experimental measurements.</p>
+      </div>
+      <dl class="spec reveal">
+        <div><dt>Analysis</dt><dd>Linear static structural</dd></div>
+        <div><dt>Software</dt><dd>Autodesk Fusion 360</dd></div>
+        <div><dt>Constraint</dt><dd>Fixed base</dd></div>
+        <div><dt>Load</dt><dd>Axial compression, 65 kg</dd></div>
+        <div><dt>Material</dt><dd>Ti-6Al-4V</dd></div>
+        <div><dt>Strut thickness</dt><dd>2.5 mm</dd></div>
+      </dl>
+    </div>
+
+    <!-- FEA VIDEOS (animations) and IMAGES (final result plots): file names in the data-video / data-img attributes. -->
+    <div class="fea-grid">
+      <div class="reveal">
+        <h3>Displacement</h3>
+        <div class="video ph" data-video="assets/projects/lattice-fea/voronoi-displacement.mp4" data-alt="Animation of displacement under load"><span>Displacement Video</span></div>
+        <button type="button" class="zoom fit ph" data-img="assets/projects/lattice-fea/voronoi-displacement.png" data-alt="Final displacement plot, maximum 0.036 mm" disabled><span>Displacement Image</span></button>
+      </div>
+      <div class="reveal">
+        <h3>Von Mises stress</h3>
+        <div class="video ph" data-video="assets/projects/lattice-fea/voronoi-von-mises.mp4" data-alt="Animation of von Mises stress under load"><span>Von Mises Video</span></div>
+        <button type="button" class="zoom fit ph" data-img="assets/projects/lattice-fea/voronoi-von-mises.png" data-alt="Final von Mises stress plot, peak 21.71 MPa" disabled><span>Von Mises Image</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="year">2026</span> Mohammad Mudasir Baba · <a href="index.html#projects">Back to projects</a></div></footer>
+
+<dialog id="lb" aria-label="Enlarged image">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<script src="project.js"></script>
+</body>
+</html>
