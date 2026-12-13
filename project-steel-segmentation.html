@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Assisted Steel Microstructure Segmentation and Characterisation — Mohammad Mudasir Baba</title>
+<meta name="description" content="Case study: grain-boundary extraction from steel micrographs with an Attention U-Net and Meta's Segment Anything Model, followed by quantitative grain analysis. IIT Jodhpur, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="case-study.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Mudasir Baba</a>
+    <a class="back" href="index.html#projects">← All projects</a>
+  </div>
+</header>
+
+<main>
+<!--
+  IMAGES: every picture below is a <figure class="fig" data-img="path" data-label="Name">.
+  Save your PNG at the path in data-img (all inside assets/projects/steel-segmentation/) and it replaces the placeholder automatically.
+  Figures marked data-optional stay hidden until their file exists.
+-->
+<section class="cs-hero">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="cat">Computational Materials Science · Deep Learning · Computer Vision · Image Processing</p>
+      <h1>AI-Assisted Steel Microstructure Segmentation</h1>
+      <p class="cs-sub">From raw steel micrographs to automated grain-boundary extraction and quantitative microstructure characterisation.</p>
+      <p class="meta">Indian Institute of Technology Jodhpur · 2026 · Supervisor: Dr. Lalit Kaushik</p>
+      <p class="intro">This project uses deep learning and computer vision to automate the segmentation and analysis of steel microstructures. It started with a segmentation model trained from scratch, moved to OpenCV-based annotation workflows and an Attention U-Net trained on steel micrographs, and then brought in Meta’s Segment Anything Model to generate candidate masks. The aim was to turn raw micrographs into grain-boundary maps and extract grain area, grain count, equivalent diameter and circularity.</p>
+      <ul class="tech"><li>336-image ExOne steel dataset</li><li>Attention U-Net</li><li>Meta SAM ViT-B</li><li>OpenCV-based annotation and processing</li><li>Quantitative grain analysis</li></ul>
+    </div>
+    <!-- BEFORE / AFTER SLIDER: original.png on the left, segmented.png on the right (use images of the same size) -->
+    <div class="compare reveal" role="group" aria-label="Before and after comparison">
+      <div class="cmp-a ph" data-img="assets/projects/steel-segmentation/original.png" data-alt="Original steel micrograph"><span>Original Micrograph</span></div>
+      <div class="cmp-b ph" data-img="assets/projects/steel-segmentation/segmented.png" data-alt="Grain-boundary segmentation of the same micrograph"><span>Segmentation Result</span></div>
+      <span class="lab l">Original</span><span class="lab r">Segmented</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original micrograph with the segmentation">
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap cs-text">
+    <h2 class="reveal">The engineering problem</h2>
+    <div class="two">
+      <div class="reveal">
+        <p>Steel micrographs show grains, grain boundaries and other features. Extracting the boundaries accurately matters for studying grain morphology and for any quantitative analysis built on it, but automatic extraction is hard:</p>
+        <ul class="desc">
+          <li>Boundaries can be thin, irregular and low in contrast.</li>
+          <li>Neighbouring boundaries can appear as closely spaced parallel contours.</li>
+          <li>Noise and uneven contrast make simple thresholding unreliable.</li>
+          <li>Errors can merge neighbouring grains or split one grain into several regions.</li>
+          <li>Grain measurements depend directly on the quality of the boundaries.</li>
+        </ul>
+        <p><strong>Objective:</strong> identify grain-boundary regions, produce a continuous boundary map, separate the enclosed grains, and extract geometric measurements from the result.</p>
+      </div>
+      <figure class="fig reveal" data-img="assets/projects/steel-segmentation/raw-micrograph.png" data-label="Raw ExOne Micrograph" data-cap="Raw ExOne steel micrograph"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">Development journey</h2>
+    <ol class="tl">
+      <li class="card reveal">
+        <p class="stage">STAGE 1</p><h3>Learning segmentation with a custom Attention U-Net</h3>
+        <p>The project began with an Attention U-Net implemented and trained from scratch. To learn the task in a controlled setting, I first used stylised cartoon-outline images, which allowed experiments with pixel-level classification, boundary extraction and the encoder–decoder structure before moving to a harder dataset.</p>
+        <div class="figs">
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/cartoon-example.png" data-label="Cartoon Example" data-cap="Cartoon input and its predicted mask"></figure>
+</div>
+      </li>
+      <li class="card reveal">
+        <p class="stage">STAGE 2</p><h3>Moving to real steel microstructures</h3>
+        <p>I then moved to steel micrographs from the ExOne dataset, about 336 images. Unlike the cartoons, they show irregular grains, varying boundary contrast, noise and closely spaced boundaries, so the problem needed domain-specific data and carefully prepared masks.</p>
+        <div class="figs">
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/exone-montage.png" data-label="ExOne Montage" data-cap="Montage of original ExOne micrographs"></figure>
+</div>
+      </li>
+      <li class="card reveal">
+        <p class="stage">STAGE 3</p><h3>OpenCV image processing and annotation</h3>
+        <p>An OpenCV workflow prepared the micrographs and produced initial candidate grain-boundary annotations. I also built a manual mask-refinement tool with brush and eraser, undo and save, so individual regions could be corrected. This mattered because a supervised model can only be as good as the masks it is trained on.</p>
+        <details open><summary>The OpenCV processing steps</summary>
+          <ul class="desc">
+            <li><strong>Grayscale conversion</strong> to simplify intensity-based processing.</li>
+            <li><strong>Bilateral filtering</strong> to reduce noise while preserving edges.</li>
+            <li><strong>CLAHE</strong> (Contrast Limited Adaptive Histogram Equalization) to improve local contrast.</li>
+            <li><strong>XDoG edge extraction</strong> to highlight grain-boundary structures.</li>
+            <li><strong>Otsu thresholding</strong> to convert the edges into binary masks.</li>
+            <li><strong>Connected-component filtering</strong> to remove small regions and noise.</li>
+          </ul>
+        </details>
+        <div class="figs">
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/s3-original.png" data-label="Original"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/s3-enhanced.png" data-label="Grayscale / Contrast-Enhanced"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/s3-xdog.png" data-label="XDoG Edges"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/s3-binary-mask.png" data-label="Initial Binary Mask"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/s3-refined-mask.png" data-label="Manually Refined Mask"></figure>
+</div>
+      </li>
+      <li class="card reveal">
+        <p class="stage">STAGE 4</p><h3>Training an Attention U-Net on steel microstructures</h3>
+        <p>With steel-specific annotations prepared, I trained an Attention U-Net from scratch for supervised segmentation of grain-boundary structures. Its encoder–decoder design suits pixel-level segmentation, skip connections preserve spatial detail, and attention gates help the network focus on relevant regions.</p>
+        <details><summary>How the Attention U-Net is structured</summary>
+          <ul class="desc">
+            <li><strong>Encoder:</strong> extracts image features at progressively coarser spatial scales.</li>
+            <li><strong>Bottleneck:</strong> captures deeper, more abstract features.</li>
+            <li><strong>Decoder:</strong> reconstructs a spatial segmentation map.</li>
+            <li><strong>Skip connections:</strong> pass fine spatial information from encoder to decoder.</li>
+            <li><strong>Attention gates:</strong> selectively emphasise relevant spatial features.</li>
+          </ul>
+        </details>
+        <div class="figs w">
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/unet-architecture.png" data-label="Attention U-Net Architecture"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/unet-training-example.png" data-label="Training Example" data-cap="Training input, ground-truth mask and predicted mask"></figure>
+</div>
+      </li>
+      <li class="card reveal">
+        <p class="stage">STAGE 5</p><h3>Incorporating Meta’s Segment Anything Model</h3>
+        <p>To explore a more general-purpose approach, I used the original SAM ViT-B model through its <code>SamAutomaticMaskGenerator</code>. Instead of prompting each object with a point or box, it samples points across the image and proposes candidate masks, which are filtered by predicted quality, stability, area and overlap. The selected masks were converted to outlines and combined into a binary grain-boundary map.</p>
+        <div class="flow" aria-label="Processing flow"><span>Original micrograph</span><i>→</i><span>SAM Automatic Mask Generator</span><i>→</i><span>Candidate masks</span><i>→</i><span>Boundary extraction</span><i>→</i><span>Morphological post-processing</span><i>→</i><span>Grain-boundary map</span></div>
+        <p>Adjacent contours often appeared as two thin white lines separated by a narrow black gap. Morphological closing and controlled dilation bridged these gaps to give a continuous boundary band: white pixels for boundaries, black for grain interiors.</p>
+        <details><summary>SAM settings used</summary>
+          <dl class="spec">
+            <div><dt>Model</dt><dd>SAM ViT-B</dd></div>
+            <div><dt>Points per side</dt><dd>32</dd></div>
+            <div><dt>Predicted IoU filter threshold</dt><dd>0.86</dd></div>
+            <div><dt>Stability score threshold</dt><dd>0.92</dd></div>
+            <div><dt>Box NMS threshold</dt><dd>0.70</dd></div>
+          </dl>
+        </details>
+        <div class="figs">
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/s3-original.png" data-label="Original"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/sam-masks.png" data-label="SAM Candidate Masks"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/sam-contours.png" data-label="Extracted Contours"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/boundary-raw.png" data-label="Before Morphological Correction"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/boundary-final.png" data-label="Final Boundary Map"></figure>
+</div>
+        <p class="meta">The Attention U-Net and SAM are two approaches explored in the project; their predictions are not combined into an ensemble.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">The workflow in motion</h2>
+    <p class="meta reveal">Each player steps through the images from the stages above. It starts when it scrolls into view; press Pause, or drag the slider to step through manually. The two workflows are separate approaches.</p>
+    <div class="players">
+      <div class="card player reveal" data-player>
+        <h3>Annotation workflow (OpenCV)</h3>
+        <div class="pstage">
+          <div class="pframe ph" data-img="assets/projects/steel-segmentation/s3-original.png" data-alt="Original steel micrograph" data-phase="Input" data-label="Original steel micrograph"><span>Original</span></div>
+          <div class="pframe ph" data-img="assets/projects/steel-segmentation/s3-enhanced.png" data-alt="Grayscale, bilateral filter and CLAHE" data-phase="Enhancement" data-label="Grayscale, bilateral filter and CLAHE"><span>Enhanced</span></div>
+          <div class="pframe ph" data-img="assets/projects/steel-segmentation/s3-xdog.png" data-alt="XDoG highlights the grain boundaries" data-phase="Edge extraction" data-label="XDoG highlights the grain boundaries"><span>XDoG Edges</span></div>
+          <div class="pframe ph" data-img="assets/projects/steel-segmentation/s3-binary-mask.png" data-alt="Otsu thresholding and connected-component filtering" data-phase="Binary mask" data-label="Otsu thresholding and connected-component filtering"><span>Binary Mask</span></div>
+          <div class="pframe ph" data-img="assets/projects/steel-segmentation/s3-refined-mask.png" data-alt="Brush and eraser corrections made by hand" data-phase="Refinement" data-label="Brush and eraser corrections made by hand"><span>Refined Mask</span></div>
+        </div>
+        <p class="pcap" aria-live="off"></p>
+        <div class="pctl"><button type="button" class="btn pplay" aria-pressed="false">Play</button><input type="range" min="0" max="4" value="0" aria-label="Step through the annotation workflow"></div>
+      </div>
+      <div class="card player reveal" data-player>
+        <h3>Boundary extraction (SAM) and grain analysis</h3>
+        <div class="pstage">
+          <div class="pframe ph" data-img="assets/projects/steel-segmentation/s3-original.png" data-alt="Original steel micrograph" data-phase="Input" data-label="Original steel micrograph"><span>Original</span></div>
+          <div class="pframe ph" data-img="assets/projects/steel-segmentation/sam-masks.png" data-alt="Candidate masks from the Automatic Mask Generator" data-phase="SAM masks" data-label="Candidate masks from the Automatic Mask Generator"><span>SAM Masks</span></div>
+          <div class="pframe ph" data-img="assets/projects/steel-segmentation/sam-contours.png" data-alt="Outlines extracted from the selected masks" data-phase="Contours" data-label="Outlines extracted from the selected masks"><span>Contours</span></div>
+          <div class="pframe ph" data-img="assets/projects/steel-segmentation/boundary-raw.png" data-alt="Contours combined, with thin gaps between parallel lines" data-phase="Boundary map" data-label="Contours combined, with thin gaps between parallel lines"><span>Raw Boundary Map</span></div>
+          <div class="pframe ph" data-img="assets/projects/steel-segmentation/boundary-final.png" data-alt="Morphological closing and dilation give a continuous band" data-phase="Post-processing" data-label="Morphological closing and dilation give a continuous band"><span>Final Boundary Map</span></div>
+          <div class="pframe ph" data-img="assets/projects/steel-segmentation/grains-numbered.png" data-alt="Enclosed regions are labelled and measured" data-phase="Grain analysis" data-label="Enclosed regions are labelled and measured"><span>Numbered Grains</span></div>
+        </div>
+        <p class="pcap" aria-live="off"></p>
+        <div class="pctl"><button type="button" class="btn pplay" aria-pressed="false">Play</button><input type="range" min="0" max="5" value="0" aria-label="Step through the SAM boundary workflow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap cs-text">
+    <h2 class="reveal">Quantitative microstructure characterisation</h2>
+    <div class="reveal">
+      <p>The inverse of the binary boundary map identifies the grain interiors. Connected-component analysis then labels each enclosed grain and measures its geometry.</p>
+      <ul class="desc">
+        <li><strong>Grain area:</strong> pixels assigned to each enclosed grain.</li>
+        <li><strong>Grain count:</strong> number of accepted connected grain regions.</li>
+        <li><strong>Equivalent grain diameter:</strong> diameter of a circle with the same area as the grain.</li>
+        <li><strong>Circularity:</strong> how close a grain is to a circle, where 1 is a perfect circle.</li>
+        <li><strong>Boundary area fraction:</strong> share of the image covered by the processed boundary band.</li>
+      </ul>
+      <p class="formula">Circularity = 4πA / P²</p>
+      <p class="meta">A is the region area and P its perimeter. Regions smaller than 50 pixels² are rejected, and grains touching the image border are excluded from the complete-grain averages because their full area is not visible.</p>
+    </div>
+    <div class="figs">
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/grains-numbered.png" data-label="Numbered Grain Regions"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/grains-overlay.png" data-label="Grain Labels on Micrograph"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/grain-measurement.png" data-label="Area, Perimeter and Equivalent Diameter"></figure>
+</div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">Results</h2>
+    <p class="kicker reveal">Example image · 400 × 300 px</p>
+    <div class="kpis">
+      <div class="card kpi reveal"><strong data-count="24">24</strong><span>Enclosed grain regions</span></div>
+      <div class="card kpi reveal"><strong data-count="2474.54" data-dec="2" data-suffix=" px²">2,474.54 px²</strong><span>Mean grain area</span></div>
+      <div class="card kpi reveal"><strong data-count="46.03" data-dec="2" data-suffix=" px">46.03 px</strong><span>Mean equivalent diameter</span></div>
+      <div class="card kpi reveal"><strong data-count="0.618" data-dec="3">0.618</strong><span>Mean circularity</span></div>
+    </div>
+    <div class="two" style="margin-top:1.75rem">
+      <dl class="spec reveal">
+        <div><dt>Image resolution</dt><dd>400 × 300 px</dd></div>
+        <div><dt>Total image area</dt><dd>120,000 px²</dd></div>
+        <div><dt>Median grain area</dt><dd>630.50 px²</dd></div>
+        <div><dt>Minimum / maximum grain area</dt><dd>67 / 10,285 px²</dd></div>
+        <div><dt>Median circularity</dt><dd>0.641</dd></div>
+        <div><dt>Boundary-band area fraction</dt><dd>23.07%</dd></div>
+      </dl>
+      <div class="reveal">
+        <p><strong>Boundary band versus the rest of the image</strong></p>
+        <div class="bar" role="img" aria-label="Boundary band 23.07 percent of the image, remaining area 76.93 percent"><span class="b" style="--w:23.07%"></span><span class="g"></span></div>
+        <ul class="legend meta"><li>Boundary band: 23.07%</li><li>Grain interiors and other regions: 76.93%</li></ul>
+      </div>
+    </div>
+    <div class="figs">
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/chart-area-hist.png" data-label="Chart: Grain Area Distribution"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/chart-area-per-grain.png" data-label="Chart: Individual Grain Areas"></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/chart-circularity.png" data-label="Chart: Circularity Distribution"></figure>
+</div>
+    <p class="meta reveal" style="margin-top:1rem">These values come from one example boundary map. They are not aggregate results for the full dataset.</p>
+
+    <!-- DATASET-LEVEL CHARTS: appear only when you add real charts built from the batch-analysis CSV files -->
+    <div data-group hidden style="margin-top:2rem">
+      <h3 class="reveal">Dataset-level analysis</h3>
+      <div class="figs">
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/ds-mean-area.png" data-label="Mean Grain Area per Image" data-optional></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/ds-grains-per-image.png" data-label="Grains per Image" data-optional></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/ds-area-dist.png" data-label="Grain Area Distribution, Dataset" data-optional></figure>
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/ds-boundary-fraction.png" data-label="Boundary Area Fraction per Image" data-optional></figure>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">Segmentation evaluation</h2>
+    <div class="two">
+      <div class="card kpi big reveal"><strong data-count="0.97" data-dec="2">0.97</strong><span>Reported IoU (intersection over union) between predicted and reference segmentation masks</span></div>
+      <div class="reveal cs-text">
+        <p>The SAM predicted-IoU threshold of 0.86 listed above is a mask-filtering setting, not this measured score.</p>
+        <!-- EVALUATION DETAILS: add one <li> per detail, e.g. which model was scored, the evaluation set and its size,
+             Dice, and a U-Net versus SAM comparison. The block appears once it has an entry. -->
+        <div data-fill hidden><ul class="desc"></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap cs-text">
+    <h2 class="reveal">Candidate intensity anomalies</h2>
+    <p class="reveal">A separate stage of the workflow looks at local intensity contrast in the original micrographs to flag dark or bright regions that may deserve a closer look. These are candidate intensity anomalies, not confirmed defects: a flagged region could be a pore, an inclusion, a crack, an image artefact or another intensity variation.</p>
+    <div class="figs">
+  <figure class="fig reveal" data-img="assets/projects/steel-segmentation/anomaly-example.png" data-label="Candidate Intensity Anomalies" data-optional></figure>
+</div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <div class="card limits reveal">
+      <h2>Limitations</h2>
+      <ul class="desc">
+        <li>Segmentation quality depends on mask quality and image contrast.</li>
+        <li>SAM masks are candidate regions, not guaranteed metallurgical grain labels.</li>
+        <li>Morphological post-processing changes the measured boundary thickness and boundary area fraction.</li>
+        <li>Grain areas and diameters are in pixels, because no verified pixel-to-micrometre calibration has been provided.</li>
+        <li>Candidate anomalies need expert review or validated reference annotations before being called defects.</li>
+        <li>Grains cropped by the image border are excluded from complete-grain averages.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">Technical stack</h2>
+    <div class="stack reveal">
+      <div><strong>Python</strong><span>Main implementation language</span></div>
+      <div><strong>PyTorch</strong><span>Deep-learning model training</span></div>
+      <div><strong>Attention U-Net</strong><span>Custom supervised segmentation architecture</span></div>
+      <div><strong>OpenCV</strong><span>Preprocessing, annotation assistance, morphology, connected components</span></div>
+      <div><strong>Meta SAM ViT-B</strong><span>Automatic candidate-mask generation</span></div>
+      <div><strong>NumPy</strong><span>Array and image operations</span></div>
+      <div><strong>Pandas</strong><span>Metric tables and aggregation</span></div>
+      <div><strong>Matplotlib</strong><span>Visualisation and charts</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap cs-text">
+    <h2 class="reveal">Conclusion and next steps</h2>
+    <div class="two">
+      <div class="reveal">
+        <p>This project is an end-to-end exploration of deep-learning-based steel microstructure segmentation. It began with a custom segmentation model and progressed to domain-specific annotation, SAM-based automatic mask generation and quantitative grain characterisation, turning raw micrographs into segmented grains and measurable geometric descriptors.</p>
+        <ul class="desc">
+          <li>Validate segmentation against manually annotated reference masks.</li>
+          <li>Compare the Attention U-Net and SAM quantitatively on the same held-out images.</li>
+          <li>Improve robustness on low-contrast and irregular boundaries.</li>
+          <li>Validate anomaly detection against expert-labelled defects.</li>
+          <li>Add pixel-to-micrometre calibration for physical grain sizes.</li>
+          <li>Extend the analysis to batch-level statistics across the full dataset.</li>
+        </ul>
+      </div>
+      <figure class="fig reveal" data-img="assets/projects/steel-segmentation/summary.png" data-label="Summary Figure" data-cap="Original micrograph, segmentation and numbered grains"></figure>
+    </div>
+    <!-- PROJECT LINKS: replace each "#" with the real URL; a link appears only once its URL is set. -->
+    <div data-group hidden style="margin-top:2rem">
+      <h3>Resources</h3>
+      <p class="links" style="margin-top:.7rem"><a class="btn" href="#" data-optional hidden>GitHub repository</a><a class="btn" href="#" data-optional hidden>Notebook</a><a class="btn" href="#" data-optional hidden>Dataset</a><a class="btn" href="#" data-optional hidden>Project documentation</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="year">2026</span> Mohammad Mudasir Baba · <a href="index.html#projects">Back to projects</a></div></footer>
+
+<dialog id="lb" aria-label="Enlarged image">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<script src="case-study.js"></script>
+<script src="project.js"></script>
+</body>
+</html>
