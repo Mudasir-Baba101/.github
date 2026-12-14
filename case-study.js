@@ -14,7 +14,9 @@
   $$('figure.fig').forEach(f => {
     const b = document.createElement('button');
     b.type = 'button'; b.disabled = true; b.className = 'zoom fit ph';
-    b.dataset.img = f.dataset.img;
+    f.dataset.src = f.dataset.img;   // keep the path for the optional-figure check
+    f.removeAttribute('data-img');   // only the button should carry data-img
+    b.dataset.img = f.dataset.src;
     b.dataset.alt = f.dataset.alt || f.dataset.label;
     const s = document.createElement('span'); s.textContent = f.dataset.label; b.append(s);
     const c = document.createElement('figcaption'); c.textContent = f.dataset.cap || f.dataset.label;
@@ -23,7 +25,7 @@
       f.hidden = true;
       const t = new Image();
       t.onload = () => { f.hidden = false; refresh(); };
-      t.src = f.dataset.img;
+      t.src = f.dataset.src;
     }
   });
 
