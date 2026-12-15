@@ -58,3 +58,5 @@ td:first-child{font-weight:600;white-space:nowrap}
 /* Radar Bot page additions */
 .zoom.map{aspect-ratio:4/3}
 .zoom.map.has-img img{object-fit:contain;background:#fff}
+/* Robocon R2 page additions */
+.p-img.fit.has-img img{object-fit:contain;background:#fff}
