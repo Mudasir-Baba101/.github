@@ -111,6 +111,27 @@
     </div>
 
     <div class="grid">
+       <!-- Project 3 -->
+      <article class="project card reveal" data-cat="ml materials">
+        <div class="pimg ph" data-img="assets/projects/steel-segmentation.png" data-alt="Steel micrograph with segmented grain boundaries"><span>Project Image</span></div>
+        <div class="pbody">
+          <p class="cat">Machine Learning · Computer Vision · Materials Engineering</p>
+          <h3><a class="card-link" href="project-steel-segmentation.html">Steel Microstructure Segmentation and Characterisation</a></h3>
+          <p class="meta">Supervisor: Dr. Lalit Kaushik, IIT Jodhpur · 2026</p>
+          <ul class="desc">
+            <li>Prepared training data from 336 ExOne steel micrographs using OpenCV.</li>
+            <li>Trained an Attention U-Net segmentation model from scratch using PyTorch.</li>
+            <li>Integrated the trained model with Meta’s Segment Anything Model (SAM).</li>
+            <li>Worked towards identifying grain boundaries and quantifying grain areas, grain count and defect counts.</li>
+          </ul>
+          <!-- METRIC PLACEHOLDER: add a verified IoU / Dice score here only once you have it, e.g.
+               <li>Validation IoU: 0.xx (state dataset and split)</li>
+               Nothing is displayed until you add it. -->
+          <ul class="tech"><li>Python</li><li>PyTorch</li><li>OpenCV</li><li>Attention U-Net</li><li>SAM</li><li>Image Segmentation</li></ul>
+          <button type="button" class="more-btn" aria-expanded="false" aria-controls="more3">More details</button>
+          <a class="more-link" href="project-steel-segmentation.html">View project page</a>
+        </div>
+      </article>
       <!-- Project 1 -->
       <article class="project card reveal" data-cat="robotics ml">
         <div class="pimg ph" data-img="assets/projects/robotic-arm.jpg" data-alt="Computer vision sketching robotic arm"><span>Project Image</span></div>
@@ -154,27 +175,7 @@
         </div>
       </article>
 
-      <!-- Project 3 -->
-      <article class="project card reveal" data-cat="ml materials">
-        <div class="pimg ph" data-img="assets/projects/steel-segmentation.png" data-alt="Steel micrograph with segmented grain boundaries"><span>Project Image</span></div>
-        <div class="pbody">
-          <p class="cat">Machine Learning · Computer Vision · Materials Engineering</p>
-          <h3><a class="card-link" href="project-steel-segmentation.html">Steel Microstructure Segmentation and Characterisation</a></h3>
-          <p class="meta">Supervisor: Dr. Lalit Kaushik, IIT Jodhpur · 2026</p>
-          <ul class="desc">
-            <li>Prepared training data from 336 ExOne steel micrographs using OpenCV.</li>
-            <li>Trained an Attention U-Net segmentation model from scratch using PyTorch.</li>
-            <li>Integrated the trained model with Meta’s Segment Anything Model (SAM).</li>
-            <li>Worked towards identifying grain boundaries and quantifying grain areas, grain count and defect counts.</li>
-          </ul>
-          <!-- METRIC PLACEHOLDER: add a verified IoU / Dice score here only once you have it, e.g.
-               <li>Validation IoU: 0.xx (state dataset and split)</li>
-               Nothing is displayed until you add it. -->
-          <ul class="tech"><li>Python</li><li>PyTorch</li><li>OpenCV</li><li>Attention U-Net</li><li>SAM</li><li>Image Segmentation</li></ul>
-          <button type="button" class="more-btn" aria-expanded="false" aria-controls="more3">More details</button>
-          <a class="more-link" href="project-steel-segmentation.html">View project page</a>
-        </div>
-      </article>
+     
 
       <!-- Project 4 -->
       <article class="project card reveal" data-cat="materials">
@@ -199,7 +200,7 @@
         <div class="pimg ph" data-img="assets/projects/radar-bot.jpg" data-alt="Radar Bot ultrasonic scanning robot"><span>Project Image</span></div>
         <div class="pbody">
           <p class="cat">Robotics · Embedded Systems · Mapping</p>
-          <h3>Radar Bot: Ultrasonic Scanning Robot with 2D Mapping</h3>
+          <h3><a class="card-link" href="project-radar-bot.html">Radar Bot: Ultrasonic Scanning Robot with 2D Mapping</a></h3>
           <p class="meta">Robotics Society, IIT Jodhpur · Junior team project, see <a href="#leadership">my mentoring role</a></p>
           <ul class="desc">
             <li>ESP32-based differential-drive robot that scans its surroundings with ultrasonic sensors and draws a 2D map.</li>
@@ -209,12 +210,7 @@
           </ul>
           <ul class="tech"><li>ESP32</li><li>Ultrasonic Sensors</li><li>Servos</li><li>Differential Drive</li><li>Arduino IDE</li><li>Web Interface</li></ul>
           <button type="button" class="more-btn" aria-expanded="false" aria-controls="more5">More details</button>
-          <div id="more5" class="more" hidden>
-            <div class="gallery">
-              <div class="ph" data-img="assets/projects/radar-bot-2.jpg" data-alt="Radar Bot chassis and sensors"><span>Gallery Image</span></div>
-              <div class="ph" data-img="assets/projects/radar-bot-3.jpg" data-alt="Radar Bot web interface with scan map"><span>Gallery Image</span></div>
-            </div>
-          </div>
+          <a class="more-link" href="project-radar-bot.html">View project page</a>
         </div>
       </article>
     </div>
@@ -225,24 +221,12 @@
 <section id="leadership">
   <div class="wrap">
     <h2 class="reveal">Leadership &amp; Mentoring</h2>
-    <div class="lead-grid">
-      <div class="card group reveal">
-        <p class="cat">Project Mentor</p>
-        <h3>Radar Bot team, Robotics Society, IIT Jodhpur</h3>
-        <ul class="desc">
-          <li>Took responsibility for mentoring a group of juniors through the Radar Bot project, an ESP32 robot that maps its surroundings with ultrasonic sensors and is driven from a phone.</li>
-          <li>Taught the full workflow from scratch, so the juniors built and ran the robot themselves.</li>
-          <li>The robot’s technical details are under <a href="#projects">Projects</a>.</li>
-        </ul>
-      </div>
-      <div class="card group reveal">
-        <h3>Taught from scratch</h3>
-        <div class="item"><div><h4>Electronics</h4><p>Starting from the basics.</p></div></div>
-        <div class="item"><div><h4>Programming in the Arduino IDE</h4><p>Writing the robot’s firmware.</p></div></div>
-        <div class="item"><div><h4>Soldering and hardware</h4><p>Hands-on use of the hardware.</p></div></div>
-        <div class="item"><div><h4>Differential drive</h4><p>The logic behind it and how to implement it.</p></div></div>
-      </div>
-    </div>
+   <div class="card group lead-single reveal">
+  <p class="cat">Project Mentor</p>
+  <h3>Radar Bot team, Robotics Society, IIT Jodhpur</h3>
+  <p>Together with my co-mentor Prachi Patel, I mentored a team of juniors through the design and build of the Radar Bot. We took the team through the whole project from scratch: electronics fundamentals, programming the ESP32 in C++ with the Arduino IDE, the physics and implementation of differential drive, soldering and other hands-on hardware work, and using 3D printers. By the end, the juniors had built and were running the robot themselves.</p>
+  <p>Beyond the teaching, I helped the team whenever they ran into problems along the way. The robot is an ESP32 rover that maps its surroundings with ultrasonic sensors and is driven from a phone; its technical details are on the <a href="project-radar-bot.html">project page</a>.</p>
+</div>
   </div>
 </section>
 
