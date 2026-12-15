@@ -161,3 +161,5 @@ dialog img{max-height:88vh;width:auto;margin:auto;border-radius:4px;background:#
 .project a:not(.card-link){position:relative;z-index:2}
 .more-link{align-self:flex-start;margin-top:auto;font-weight:600;font-size:.88rem;text-decoration:none;border-bottom:1px solid transparent}
 .more-link:hover{border-color:var(--accent)}
+.lead-single{max-width:780px}
+.lead-single p+p{margin-top:.8rem}
