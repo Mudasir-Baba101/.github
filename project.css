@@ -55,3 +55,6 @@ td:first-child{font-weight:600;white-space:nowrap}
 .fea-grid h3{margin-bottom:.6rem}
 .fea-grid .zoom{margin-top:.75rem}
 @media(max-width:600px){.stats,.zones,.fea-grid{grid-template-columns:1fr}}
+/* Radar Bot page additions */
+.zoom.map{aspect-ratio:4/3}
+.zoom.map.has-img img{object-fit:contain;background:#fff}
