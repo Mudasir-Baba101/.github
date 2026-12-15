@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABU Robocon 2026: R2 Robot Design and CAD — Mohammad Mudasir Baba</title>
+<meta name="description" content="Mechanical design and CAD of R2, the autonomous second robot for ABU Robocon 2026, modelled in Autodesk Fusion with a rocker-bogie suspension. Robotics Society, IIT Jodhpur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Mudasir Baba</a>
+    <a class="back" href="index.html#projects">← All projects</a>
+  </div>
+</header>
+
+<main>
+<section class="p-hero">
+  <div class="wrap p-hero-grid">
+    <div class="reveal">
+      <p class="cat">Robotics · Mechanical Design · CAD</p>
+      <h1>ABU Robocon 2026: R2 Robot Design and CAD</h1>
+      <p class="meta">Robotics Society, IIT Jodhpur · 2026 · Team project, my role: mechanical design and CAD of R2</p>
+      <p class="lead">I designed R2, the fully autonomous second robot of our ABU Robocon 2026 entry, and built its complete working assembly in Autodesk Fusion. The chassis uses a rocker-bogie suspension. The design helped our team qualify Stage 1 of the competition.</p>
+      <ul class="tech"><li>Autodesk Fusion</li><li>CAD Assembly</li><li>Rocker-Bogie Suspension</li><li>Mechanical Design</li><li>Robotics</li></ul>
+    </div>
+    <!-- MAIN CAD IMAGE: save the best full-robot view as assets/projects/robocon-r2/cad-1.jpg (the same file is used on the project card). -->
+    <div class="p-img fit ph reveal" data-img="assets/projects/robocon-r2/cad-1.jpg" data-alt="CAD model of the R2 robot in Autodesk Fusion"><span>R2 CAD Image</span></div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap two">
+    <div class="reveal">
+      <h2>Overview</h2>
+      <p>ABU Robocon is an annual university robotics contest. The 2026 theme, “Kung Fu Quest”, has each team field two robots: R1, which can be manual or automatic, and R2, which must run fully autonomously once the game starts. The two robots work together to assemble weapons, collect Kung-Fu Scrolls (KFS) from a multi-tiered forest, and play a Tic-Tac-Toe finale.</p>
+      <p>My part was R2. I designed the robot and modelled it in Autodesk Fusion as a full working assembly, with a rocker-bogie suspension to carry it across the field. This design helped our team qualify Stage 1.</p>
+    </div>
+    <dl class="spec reveal">
+      <div><dt>Competition</dt><dd>ABU Robocon 2026</dd></div>
+      <div><dt>Theme</dt><dd>Kung Fu Quest</dd></div>
+      <div><dt>Robot</dt><dd>R2, fully autonomous</dd></div>
+      <div><dt>My role</dt><dd>Design and CAD</dd></div>
+      <div><dt>Software</dt><dd>Autodesk Fusion</dd></div>
+      <div><dt>Suspension</dt><dd>Rocker-bogie</dd></div>
+      <div><dt>R2 size limit</dt><dd>800 × 800 × 800 mm</dd></div>
+      <div><dt>Result</dt><dd>Team qualified Stage 1</dd></div>
+      <!-- OPTIONAL: add your own verified numbers as extra rows, e.g.
+      <div><dt>Wheels</dt><dd>6</dd></div>
+      <div><dt>R2 mass</dt><dd>xx kg</dd></div> -->
+    </dl>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">The CAD model</h2>
+    <!-- CAD IMAGES: save your other two images at these paths (use .png in both the file name and here if your files are PNG). -->
+    <div class="pair">
+      <figure class="reveal"><button type="button" class="zoom fit ph" data-img="assets/projects/robocon-r2/cad-2.jpg" data-alt="R2 CAD model, second view" disabled><span>CAD Image 2</span></button><figcaption>R2 assembly in Autodesk Fusion</figcaption></figure>
+      <figure class="reveal"><button type="button" class="zoom fit ph" data-img="assets/projects/robocon-r2/cad-3.jpg" data-alt="R2 CAD model, third view" disabled><span>CAD Image 3</span></button><figcaption>Rocker-bogie chassis</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">What R2 had to do</h2>
+    <p class="meta reveal" style="margin:-.6rem 0 1.1rem">Requirements below are taken from the ABU Robocon 2026 rulebook.</p>
+    <ol class="steps">
+      <li class="card reveal">
+        <h3>Martial Club: assemble weapons with R1</h3>
+        <p>Both robots start in the Martial Club. R2 picks up a Spearhead from the shared rack, one at a time, while R1 holds a Staff. The two robots join the parts into a weapon without touching each other.</p>
+      </li>
+      <li class="card reveal">
+        <h3>Meihua Forest: collect scrolls</h3>
+        <p>R2 leaves the club only after R1 has fully exited, then enters the Forest through its own entrance zone. The Forest is a grid of blocks at three heights (200, 400 and 600 mm). R2 may pick up scrolls only from adjacent blocks, must not touch the fake scroll, and must leave through block 10, 11 or 12 carrying at least one scroll.</p>
+      </li>
+      <li class="card reveal">
+        <h3>Arena: Tic-Tac-Toe</h3>
+        <p>R2 places its scrolls on the middle row of the Tic-Tac-Toe rack. For the top row, which scores the most, R2 has to be lifted by R1 and must not touch the ground. R2 is not allowed to receive any wireless commands after the game starts.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">Design approach</h2>
+    <div class="two">
+      <div class="reveal">
+        <h3>Why a rocker-bogie</h3>
+        <!-- EDIT: replace or extend this with your own actual reasoning and any alternatives you compared. -->
+        <p>R2 has to travel on a field with several height levels, so the chassis must keep its wheels in contact with the surface as the terrain changes. A rocker-bogie linkage does this passively: the wheels on each side pivot to follow the ground, so no extra actuator is needed for the suspension.</p>
+      </div>
+      <div class="reveal">
+        <h3>Working assembly in Fusion</h3>
+        <p>I modelled the whole robot in Autodesk Fusion and assembled it as a working model, so the rocker-bogie linkage could be moved and checked in CAD, alongside the size limit of 800 mm in each direction that R2 had to fit within before the game starts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <h2 class="reveal">Contribution</h2>
+    <!-- TEAM PHOTO (optional): save as assets/projects/robocon-r2/team.jpg, then uncomment the block below.
+    <figure class="reveal">
+      <button type="button" class="zoom team ph" data-img="assets/projects/robocon-r2/team.jpg" data-alt="The Robocon team" disabled><span>Team Photo</span></button>
+      <figcaption>The Robocon team</figcaption>
+    </figure> -->
+    <!-- TEAM LIST: add one <li> per person, e.g. <li>Name, role</li>. The block appears once it has an entry. -->
+    <div class="fill reveal" data-fill hidden>
+      <h3>Team and mentors</h3>
+      <ul class="desc"></ul>
+    </div>
+    <!-- MY CONTRIBUTION: add or edit the <li> lines. The block appears once it has an entry. -->
+    <div class="fill reveal" data-fill hidden>
+      <h3>My contribution</h3>
+      <ul class="desc">
+        <li>Designed the mechanical structure of R2.</li>
+        <li>Built the full working assembly of R2 in Autodesk Fusion.</li>
+        <li>Designed the rocker-bogie suspension for the chassis.</li>
+        <li>My design helped the team qualify Stage 1.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="year">2026</span> Mohammad Mudasir Baba · <a href="index.html#projects">Back to projects</a></div></footer>
+
+<dialog id="lb" aria-label="Enlarged image">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<script src="project.js"></script>
+</body>
+</html>
